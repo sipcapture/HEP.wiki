@@ -1,4 +1,4 @@
-HEPIPE autostart under Debian [HOWTO]
+HEPIPE autostart under Debian/SPCE [HOWTO]
 =====================================
 
 To start HEPIPE automatically on your Debian/SPCE SIP Server you need a init.d stript for starting the HEPIPE as a service.
@@ -7,24 +7,22 @@ Requirement: The HEPIPE script is installed sucessfully.
 
 ======
 1.) Install forever
-sudo npm install -g forever
+> sudo npm install -g forever
 
 2.) Make a directory for log directory
-sudo mkdir /var/run/forever
+> sudo mkdir /var/run/forever
 
 3.) Create Service file
-sudo touch /etc/init.d/hepipe
-sudo chmod a+x /etc/init.d/hepipe
-sudo update-rc.d hepipe defaults
+> sudo touch /etc/init.d/hepipe
+> sudo chmod a+x /etc/init.d/hepipe
+> sudo update-rc.d hepipe defaults
 
 4.) Edit service file
-nano /etc/init.d/hepipe
+> nano /etc/init.d/hepipe
 
 5.) Copy this content to the file:
 
-
 > #!/bin/sh
-
 > export PATH=$PATH:/usr/local/bin
 > export NODE_PATH=$NODE_PATH:/usr/local/lib/node_modules
 
@@ -32,15 +30,12 @@ nano /etc/init.d/hepipe
 >   start)
 >   exec forever --sourceDir=/usr/src/hepipe.js -p /var/run/forever start -o ./log/hepipe.log -e ./log/error.log -a --minUptime 1000 --spinSleepTime 3000 ./hepipe.js
 >   ;;
-
 >   stop)
 >   exec forever stop --sourceDir=/usr/src/hepipe.js hepipe.js
 >   ;;
-
 >   status)
 >   forever list |grep -q hepipe || exit 1
 >   ;;
-
 > esac
 
 > exit 0
