@@ -24,7 +24,9 @@ nano /etc/init.d/hepipe
 
 
 `#!/bin/sh`
+
 `export PATH=$PATH:/usr/local/bin`
+
 `export NODE_PATH=$NODE_PATH:/usr/local/lib/node_modules`
 
 `case "" in`
