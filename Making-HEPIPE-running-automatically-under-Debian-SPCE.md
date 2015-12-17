@@ -9,7 +9,7 @@ Requirement: The HEPIPE script is installed sucessfully.
 1.) Install forever
 > sudo npm install -g forever
 
-2.) Make a directory for log directory
+2.) Make a directory for logfiles
 > sudo mkdir /var/run/forever
 
 3.) Create Service file
