@@ -23,6 +23,7 @@ Requirement: The HEPIPE script is installed sucessfully.
 5.) Copy this content to the file:
 
 > `#!/bin/sh`
+
 > export PATH=$PATH:/usr/local/bin
 > export NODE_PATH=$NODE_PATH:/usr/local/lib/node_modules
 
