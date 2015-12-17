@@ -22,7 +22,7 @@ nano /etc/init.d/hepipe
 
 5.) Copy this content to the file:
 
-`
+
 `#!/bin/sh`
 `export PATH=$PATH:/usr/local/bin`
 `export NODE_PATH=$NODE_PATH:/usr/local/lib/node_modules`
@@ -39,7 +39,7 @@ nano /etc/init.d/hepipe
   `;;`
 `esac`
 `exit 0`
-`
+
 
 6.) Save the file and try to start the HEPIPE service with "service hepipe start".
 
