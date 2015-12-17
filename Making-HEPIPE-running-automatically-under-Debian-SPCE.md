@@ -23,22 +23,22 @@ nano /etc/init.d/hepipe
 5.) Copy this content to the file:
 
 `
-#!/bin/sh
-export PATH=$PATH:/usr/local/bin
-export NODE_PATH=$NODE_PATH:/usr/local/lib/node_modules
+`#!/bin/sh`
+`export PATH=$PATH:/usr/local/bin`
+`export NODE_PATH=$NODE_PATH:/usr/local/lib/node_modules`
 
-case "$1" in
-  start)
-  exec forever --sourceDir=/usr/src/hepipe.js -p /var/run/forever start -o ./log/hepipe.log -e ./log/error.log -a --minUptime 1000 --spinSleepTime 3000 ./hepipe.js
-  ;;
-  stop)
-  exec forever stop --sourceDir=/usr/src/hepipe.js hepipe.js
-  ;;
-  status)
-  forever list |grep -q hepipe || exit 1
-  ;;
-esac
-exit 0
+`case "" in`
+  `start)`
+  `exec forever --sourceDir=/usr/src/hepipe.js -p /var/run/forever start -o ./log/hepipe.log -e ./log/error.log -a --minUptime 1000 --spinSleepTime 3000 ./hepipe.js`
+  `;;`
+  `stop)`
+  `exec forever stop --sourceDir=/usr/src/hepipe.js hepipe.js`
+  `;;`
+  `status)`
+  `forever list |grep -q hepipe || exit 1`
+  `;;`
+`esac`
+`exit 0`
 `
 
 6.) Save the file and try to start the HEPIPE service with "service hepipe start".
