@@ -23,7 +23,7 @@ nano /etc/init.d/hepipe
 5.) Copy this content to the file:
 
 
-`#!/bin/sh`
+> `#!/bin/sh`
 
 `export PATH=$PATH:/usr/local/bin`
 
